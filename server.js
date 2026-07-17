@@ -18,6 +18,8 @@ app.post("/chat", (req, res) => {
     });
 });
 
-app.listen(3000, () => {
-    console.log("Jomari2 is running on http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Jomari2 is running on port ${PORT}`);
 });
