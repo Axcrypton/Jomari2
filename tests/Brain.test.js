@@ -40,4 +40,16 @@ describe("Brain", () => {
 
         expect(brain.process("what is my city")).toBe("Manila");
     });
+
+    test("Brain responds to hello", () => {
+        const brain = new Brain();
+
+        expect(brain.process("hello")).toBe("Hello!");
+    });
+
+    test("Brain confirms remembered information", () => {
+        const brain = new Brain();
+
+        expect(brain.process("remember name is Mike")).toBe("Okay, I'll remember that.");
+    });
 });

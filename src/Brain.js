@@ -10,8 +10,17 @@ class Brain {
     process(input) {
         const result = this.parser.parse(input);
 
+        if (!result) {
+            return "I didn't understand that.";
+        }
+
+        if (result.command === "hello") {
+            return "Hello!";
+        }
+
         if (result.command === "remember") {
             this.memory.save(result.key, result.value);
+            return "Okay, I'll remember that.";
         }
 
         if (result.command === "recall") {
@@ -26,7 +35,10 @@ class Brain {
 
         if (result.command === "forget") {
             this.memory.delete(result.key);
+            return "Forgot it.";
         }
+
+        return "I didn't understand that.";
     }
 }
 module.exports = Brain;
